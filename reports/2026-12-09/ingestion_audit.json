@@ -1,0 +1,20 @@
+{
+  "database_version": "2026.09.28",
+  "fetched": 24020,
+  "accepted_unique_ids": 2563,
+  "structures_verified": 2563,
+  "rejected": 21457,
+  "rejection_reasons": {
+    "wrong_stoichiometry": 21457
+  },
+  "missing_labels": {
+    "formation_energy_per_atom": 0,
+    "energy_above_hull": 0,
+    "band_gap": 0
+  },
+  "sha256_verified": {
+    "abo3_candidates_raw.csv": "aa5676117d1f38f34cabc859f8b9df154bbe1b6307c8de07075fbe549ac09659",
+    "rejections.csv": "7c2b54fde8fb91e874d69282a4a2cb4c976176661a366c4caa3a89aa987b124a"
+  },
+  "query_metadata_sha256": "d1ba1258985d60c1318acf2af56afa44850ba5081a570e07720ded0409c0aea3"
+}

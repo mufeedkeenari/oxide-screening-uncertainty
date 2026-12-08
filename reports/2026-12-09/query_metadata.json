@@ -1,0 +1,62 @@
+{
+  "source": "Materials Project materials/summary",
+  "database_version": "2026.09.28",
+  "query": {
+    "elements": [
+      "O"
+    ],
+    "num_elements": [
+      3,
+      3
+    ]
+  },
+  "utc": "2026-12-08T19:59:36.387721+00:00",
+  "fetched": 24020,
+  "accepted": 2563,
+  "rejections": {
+    "wrong_stoichiometry": 21457
+  },
+  "config": {
+    "materials_project": {
+      "api_key_env_var": "MP_API_KEY"
+    },
+    "query": {
+      "required_element": "O",
+      "num_elements": 3
+    },
+    "filters": {
+      "strict_reduced_formula": "ABO3",
+      "oxygen_symbol": "O",
+      "oxygen_amount": 3,
+      "non_oxygen_amount": 1,
+      "required_num_elements": 3
+    },
+    "outputs": {
+      "raw_candidates_csv": "data/raw/abo3_candidates_raw.csv",
+      "query_metadata_json": "data/raw/query_metadata.json"
+    }
+  },
+  "fields": [
+    "material_id",
+    "formula_pretty",
+    "composition",
+    "structure",
+    "formation_energy_per_atom",
+    "energy_above_hull",
+    "band_gap"
+  ],
+  "units": {
+    "formation_energy_per_atom": "eV/atom",
+    "energy_above_hull": "eV/atom",
+    "band_gap": "eV"
+  },
+  "code_sha256": "ef0c64d1d85b8139d603ff5f5bbdc25e3db17ec5379ffdb0333261fe7c638fbb",
+  "versions": {
+    "mp-api": "0.46.4",
+    "pymatgen": "2026.5.4"
+  },
+  "sha256": {
+    "abo3_candidates_raw.csv": "aa5676117d1f38f34cabc859f8b9df154bbe1b6307c8de07075fbe549ac09659",
+    "rejections.csv": "7c2b54fde8fb91e874d69282a4a2cb4c976176661a366c4caa3a89aa987b124a"
+  }
+}
