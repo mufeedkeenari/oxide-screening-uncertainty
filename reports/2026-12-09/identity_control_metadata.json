@@ -1,0 +1,43 @@
+{
+  "inputs_sha256": {
+    "abo3_candidates_raw.csv": "aa5676117d1f38f34cabc859f8b9df154bbe1b6307c8de07075fbe549ac09659",
+    "splits.csv": "149bfb24dabbae79c26de3cf585df1e866c892e42711ba4a1f408f8300da34e1",
+    "query_metadata.json": "d1ba1258985d60c1318acf2af56afa44850ba5081a570e07720ded0409c0aea3",
+    "geometry_metadata.json": "023aa772c821e3a6a1b645197925f6744f7f87250813ddecf1917ba9d68de373",
+    "baseline_metadata.json": "e76bd3e7d577121e20eb9a77d301b4fab55608d6167a428f1b372be776425086"
+  },
+  "database_version": "2026.09.28",
+  "graph_input_sha256": "6460ff14dfa740e374dac7f7c736ee7c4d13edb2ad2838452c86612bd4167a17",
+  "cohort": 954,
+  "atoms": 12245,
+  "directed_edges": 188208,
+  "max_degree": 28,
+  "split_counts": {
+    "train": 563,
+    "test": 204,
+    "validation": 187
+  },
+  "groups": 635,
+  "control": "Zero all periodic neighbor channels. Center species and Z/100, node pooling, matrix dimensions, seeds, splits, training labels, scale, minibatches, optimizer and schedule are unchanged.",
+  "graph_metadata_sha256": "3565fe1bc9eff7e8ca6fe781e61b00e1ccee901309b2728fa67030ecfd583d18",
+  "graph_predictions_sha256": "69fb1d516e05921d690b865b65d7c858689265410132e702341e2f64901d159a",
+  "graph_module_sha256": "a9289d8b4b7aa2cd93e678a39802c8df243c76baeea4b94d42140cc90adec2de",
+  "module_sha256": "fe29389b333a9faa1c1c07ac04e606a54ecac13bf45be4d2716bfedee256e806",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "targets": [
+    "formation_energy_per_atom",
+    "energy_above_hull",
+    "band_gap"
+  ],
+  "output_sha256": {
+    "member_42.npz": "6d9de0b04db0470197cbea4a0aa377ffef4d256e83ab42a694fa21319bef973c",
+    "member_43.npz": "4d15551cce03a0232e471a8b4558fdbd938cfd6a2ec4f6306cc0afc71ad4fba6",
+    "member_44.npz": "26605059ae00f83d711d21b088eb1e5664e981167839fc59ba65a6fd76ddb198",
+    "metrics.csv": "dbaebc376d110d31e4a4929a103e553e81485db260f38b5a511f7144f378fa72",
+    "predictions.csv": "6c634348e4289634ebecb5bc60863e952ba0cb5c51da3b53fe042a7acaa60ef8"
+  }
+}

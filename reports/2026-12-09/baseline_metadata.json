@@ -1,0 +1,139 @@
+{
+  "input_sha256": {
+    "descriptor_metadata.json": "4b21ab1c110e432a1757615654573a2942adedd8e6467dc984b7590f5e5340b7",
+    "geometry_metadata.json": "023aa772c821e3a6a1b645197925f6744f7f87250813ddecf1917ba9d68de373",
+    "abo3_filtered_perovskite_like.csv": "b5e08de8abcc7ea146d42f8da95cc6c8fe3d6a2918a2e89b0f029f55506c96f4",
+    "geometry.csv": "3f7cf2df15bf4a0b08e2c1d6b6cc8a74578ce87b3387f4d278a3ba2ffda19d35"
+  },
+  "config": {
+    "random_seed": 42,
+    "targets": [
+      "formation_energy_per_atom",
+      "energy_above_hull",
+      "band_gap"
+    ],
+    "split": {
+      "test_size": 0.2,
+      "validation_size": 0.2
+    },
+    "features": {
+      "composition_descriptors": [
+        "A_oxidation_state",
+        "B_oxidation_state",
+        "r_A",
+        "r_B",
+        "r_O",
+        "tolerance_factor",
+        "octahedral_factor",
+        "volume_per_atom"
+      ],
+      "structural_descriptors": [
+        "B_O_coordination_mean",
+        "B_O_distance_mean",
+        "B_O_distance_std",
+        "B_O_B_angle_mean",
+        "octahedral_tilt_proxy"
+      ]
+    },
+    "models": {
+      "random_forest": {
+        "n_estimators": 300,
+        "max_depth": null,
+        "random_state": 42
+      },
+      "gradient_boosting": {
+        "n_estimators": 300,
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "random_state": 42
+      },
+      "ridge": {
+        "alpha": 1.0
+      }
+    },
+    "outputs": {
+      "metrics_dir": "artifacts/metrics",
+      "models_dir": "artifacts/models",
+      "evaluation_report": "reports/model_evaluation_report.md"
+    }
+  },
+  "feature_sets": {
+    "composition": [
+      "A_oxidation_state",
+      "B_oxidation_state",
+      "r_A",
+      "r_B",
+      "r_O",
+      "tolerance_factor",
+      "octahedral_factor"
+    ],
+    "composition_geometry": [
+      "A_oxidation_state",
+      "B_oxidation_state",
+      "r_A",
+      "r_B",
+      "r_O",
+      "tolerance_factor",
+      "octahedral_factor",
+      "volume_per_atom",
+      "B_O_coordination_mean",
+      "B_O_distance_mean",
+      "B_O_distance_std",
+      "B_O_B_angle_mean",
+      "octahedral_tilt_proxy"
+    ]
+  },
+  "geometry_sources": {
+    "B_O_distance_mean": "mean_bo_angstrom",
+    "B_O_distance_std": "population_sd_bo_angstrom",
+    "B_O_B_angle_mean": "mean_bob_degrees",
+    "octahedral_tilt_proxy": "tilt_proxy_degrees",
+    "B_O_coordination_mean": "bo_bonds / b_sites"
+  },
+  "database_version": "2026.09.28",
+  "retained_inputs": 1519,
+  "cohort_rows": 954,
+  "groups": 635,
+  "excluded_by_reason": {
+    "geometry:review": 565
+  },
+  "training_yaml_sha256": "f5eb826d62dc4fdcb0b3cfcf991dea66ae35572a24aad2823adaf83ce766269b",
+  "module_sha256": "db7c1b23ab95605eb3401433c43e10efdf6ac05e29d002a4b6b60b7521a45522",
+  "versions": {
+    "scikit-learn": "1.9.0",
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "joblib": "1.5.3"
+  },
+  "outputs_sha256": {
+    "excluded.csv": "1dfef795d8b9f315ff52a43dddf46cde681cd155ee52eadf6b83e7519f20a905",
+    "splits.csv": "149bfb24dabbae79c26de3cf585df1e866c892e42711ba4a1f408f8300da34e1",
+    "reports/model_evaluation_report.md": "2a73767812ed0e3e7702f467f00e26929f5d552ed91763557787902b384a7cce",
+    "artifacts/metrics/metrics.csv": "bcebfbc8dd59c45286772ef18ea12c19a107fec43e582c37b5d946e20d5ffb73",
+    "artifacts/metrics/predictions.csv": "42baebc51c784d4b8637fd8c88a7339ed1f54e3a86b20cf79441c9e4c22dae8a",
+    "artifacts/models/composition_geometry__band_gap__dummy_mean.joblib": "4e4e2833a321170321705ea6d3510741ec124b53f47dac098090069816b75a5c",
+    "artifacts/models/composition_geometry__band_gap__gradient_boosting.joblib": "3fe46e842e6c0cc3269f5b5e0b91036f901357a0d2d0450d5c9f67d3b3408e1d",
+    "artifacts/models/composition_geometry__band_gap__random_forest.joblib": "b22da535ae6de99c13c325b9043f5b816f89aa1ad747903b31254a8c45d2bd8e",
+    "artifacts/models/composition_geometry__band_gap__ridge.joblib": "6a784b4c4c80225e031e0c55b882fab47daa8161e9727daca7ab72f9c941e8ae",
+    "artifacts/models/composition_geometry__energy_above_hull__dummy_mean.joblib": "d1cf5987570df2d7fde4dd3e89166a3c12ac1be5d5659a4cf4f8df75a9aa0661",
+    "artifacts/models/composition_geometry__energy_above_hull__gradient_boosting.joblib": "ce9c88f6d5a09ee1d7a946d7fb118b92001b20abd941124e2f3db1b77f6c380e",
+    "artifacts/models/composition_geometry__energy_above_hull__random_forest.joblib": "61289d7ba8f4853487946fce6ac9c66c7c4c0460af16ef832b7b0139d00ffbb2",
+    "artifacts/models/composition_geometry__energy_above_hull__ridge.joblib": "65d4c43ebcf634c7616c211a4961c6fcf83891d294dbb88ea4c7742ad0d30366",
+    "artifacts/models/composition_geometry__formation_energy_per_atom__dummy_mean.joblib": "eba3abaea42899312773a596f0a53620d85ee3e98e7d82c7e3d68cf64979f88b",
+    "artifacts/models/composition_geometry__formation_energy_per_atom__gradient_boosting.joblib": "73c26c23a7aa32c9106014b19ada2400e4242062ecd164e8f876de8e244b4f1b",
+    "artifacts/models/composition_geometry__formation_energy_per_atom__random_forest.joblib": "d92952e7cb3dd84e64ff55e0729916555d7f717c291921ad9a86e9f86a63d5fa",
+    "artifacts/models/composition_geometry__formation_energy_per_atom__ridge.joblib": "7c136a0493d8ab5fb400db5a598ac0e0de60f2ef8887f16b29c0ed3587a21582",
+    "artifacts/models/composition__band_gap__dummy_mean.joblib": "c12455221acb5fa58d23e7ad393a97c57fa837938fd762d077a440b2cf1f668c",
+    "artifacts/models/composition__band_gap__gradient_boosting.joblib": "10f94bea7f44ed17405a8cde7a397e8afb86a15acc8d6db0817272641c03c289",
+    "artifacts/models/composition__band_gap__random_forest.joblib": "f13b64deea392869a5add6c6b7248b65704477211ac3db765089cdc3c92f40a3",
+    "artifacts/models/composition__band_gap__ridge.joblib": "18bc66cbf156bedae531ddecbd06760fa9d939d420606787e059806f1341be8b",
+    "artifacts/models/composition__energy_above_hull__dummy_mean.joblib": "d226391d5682af68e8d4ea9e525943fd724494607b78a19d05006dfc0abc0891",
+    "artifacts/models/composition__energy_above_hull__gradient_boosting.joblib": "015890278a73ce1005766b30c82e9a2b51c178765d30fac5b4d881a4f5dd790c",
+    "artifacts/models/composition__energy_above_hull__random_forest.joblib": "1d9cbaf4f88bbad0161455fed5315fca824ae42e71ebd85fff5683ed7d9bba60",
+    "artifacts/models/composition__energy_above_hull__ridge.joblib": "aaea50c4c422e4ac2b3ab1b9ca8c163901ef5629b58d01cab81dbaf1e492ab69",
+    "artifacts/models/composition__formation_energy_per_atom__dummy_mean.joblib": "7692743d46c7e40eba601f432b9ea3c15207a79662cdd78a7114f3dee9f86127",
+    "artifacts/models/composition__formation_energy_per_atom__gradient_boosting.joblib": "5f4e3135b1483e691ff21a9639dac1fa254ceea494ce19baeae54b13e5b39887",
+    "artifacts/models/composition__formation_energy_per_atom__random_forest.joblib": "2eb5f3ca3181ec60f3fa3ec6bd1d7651e32b416394dc88bb6c5d028c2e18aded",
+    "artifacts/models/composition__formation_energy_per_atom__ridge.joblib": "dfdb9b8102ae14cd4bf1128eb279e5b27bffb83f396114e5a2febb8dc03053e2"
+  }
+}

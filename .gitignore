@@ -30,3 +30,6 @@ dist/
 
 # --- Reports / temporary outputs ---
 *.log
+
+# Versioned run directories contain snapshots and trained models.
+/runs/

@@ -1,0 +1,34 @@
+{
+  "confidence_level": 0.9,
+  "units": {
+    "formation_energy_per_atom": "eV/atom",
+    "energy_above_hull": "eV/atom",
+    "band_gap": "eV"
+  },
+  "members": [
+    "member_42",
+    "member_43",
+    "member_44"
+  ],
+  "calibration": "validation chemistry-group maxima of absolute errors",
+  "half_width_by_target": {
+    "band_gap": 1.8192425296380572,
+    "energy_above_hull": 0.2636096090071788,
+    "formation_energy_per_atom": 0.27458983511595414
+  },
+  "input_sha256": {
+    "graph_predictions": "69fb1d516e05921d690b865b65d7c858689265410132e702341e2f64901d159a",
+    "baseline_splits": "149bfb24dabbae79c26de3cf585df1e866c892e42711ba4a1f408f8300da34e1",
+    "descriptor_table": "b5e08de8abcc7ea146d42f8da95cc6c8fe3d6a2918a2e89b0f029f55506c96f4",
+    "graph_manifest": "3565fe1bc9eff7e8ca6fe781e61b00e1ccee901309b2728fa67030ecfd583d18",
+    "baseline_manifest": "e76bd3e7d577121e20eb9a77d301b4fab55608d6167a428f1b372be776425086",
+    "descriptor_manifest": "4b21ab1c110e432a1757615654573a2942adedd8e6467dc984b7590f5e5340b7"
+  },
+  "module_sha256": "9c09b4a36363102dfe2659fa11aa67907e2b4d03b4542b22fce6700d2561951f",
+  "output_sha256": {
+    "diagnostics.csv": "3d6716e37bb1bbb113220791818486b4c3703826128a888bfef7467e489623f1",
+    "group_scores.csv": "12a8c053225f7495572317ff02a7f7d3369300e22d07461b95e368658dab114f",
+    "intervals.csv": "6691fb54783cfa028467aa24a86c1e3e6271e2fc488978acc5ac37e4bb1df3c1",
+    "report.md": "0f1abfb3162d5ff4fb160d67cc80fa90081a97b4c41a66ab3104b7e01f2c9e93"
+  }
+}

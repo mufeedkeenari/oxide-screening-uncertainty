@@ -1,0 +1,22 @@
+{
+  "input_rows": 1519,
+  "status_counts": {
+    "passes_network_screen": 954,
+    "review": 565
+  },
+  "max_bo_angstrom": 3.0,
+  "max_ratio_to_nearest_bo": 1.22,
+  "shell_policy": "All oxygens within both limits, including periodic images.",
+  "network_screen": "All B six-coordinate, all O two-B, single O per B pair, one B framework generating all three cell translations.",
+  "distance_weighting": "Pooled B-O bonds, population deviation (angstrom).",
+  "angle_weighting": "One angle per doubly B-bonded oxygen, in degrees.",
+  "tilt_proxy": "(180 - mean B-O-B angle)/2, in degrees; blank if no bridges.",
+  "versions": {
+    "pymatgen": "2026.5.4",
+    "numpy": "2.4.6"
+  },
+  "raw_sha256": "aa5676117d1f38f34cabc859f8b9df154bbe1b6307c8de07075fbe549ac09659",
+  "retained_sha256": "b5e08de8abcc7ea146d42f8da95cc6c8fe3d6a2918a2e89b0f029f55506c96f4",
+  "geometry_sha256": "3f7cf2df15bf4a0b08e2c1d6b6cc8a74578ce87b3387f4d278a3ba2ffda19d35",
+  "module_sha256": "594304d52fb02c8073d2ef9668af183faaee2d8f1ae3f046e975ae1413028121"
+}
