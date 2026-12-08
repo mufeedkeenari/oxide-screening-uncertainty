@@ -1,7 +1,7 @@
 {
   "database_version": "2026.09.28",
   "fetched_material_ids": 24020,
-  "formula_counting": "Unique unordered pairs of nonoxygen elements in verified 1:1:3 compositions.",
+  "formula_counting": "Distinct cation pairs in verified 1:1:3 compositions.",
   "stage_counts": {
     "accepted": {
       "material_ids": 2563,
@@ -116,5 +116,5 @@
     "geometry": "3f7cf2df15bf4a0b08e2c1d6b6cc8a74578ce87b3387f4d278a3ba2ffda19d35"
   },
   "nickelates_csv_sha256": "c37fda84f9e376206648a2548b1c5d738e9c3914f38b2b80aaa2a4d8cc7302b2",
-  "cohort_definition": "The CSV includes every accepted parent containing Ni. B-site assignment is an explicit subset. All roles and charge states are inferred."
+  "cohort_definition": "Every accepted Ni-containing parent is listed. Site roles and formal charges are inferred."
 }

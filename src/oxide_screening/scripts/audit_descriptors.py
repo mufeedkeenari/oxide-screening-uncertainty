@@ -214,13 +214,32 @@ def audit(raw_run, descriptor_run, geometry_run, destination):
     destination.mkdir(parents=True, exist_ok=True)
     csv_path = destination / "nickelates.csv"
     with csv_path.open("w", newline="", encoding="utf8") as dst:
-        writer = csv.DictWriter(dst, fieldnames=cohort[0])
+        writer = csv.DictWriter(
+            dst,
+            fieldnames=[
+                "material_id",
+                "formula",
+                "Ni_role",
+                "composition_status",
+                "chemistry_reason",
+                "warnings",
+                "geometry_status",
+                "geometry_flags",
+                "A_element",
+                "B_element",
+                "A_oxidation_state",
+                "B_oxidation_state",
+                "tolerance_factor",
+                "octahedral_factor",
+                *LABELS,
+            ],
+        )
         writer.writeheader()
         writer.writerows(cohort)
     report = {
         "database_version": mp["database_version"],
         "fetched_material_ids": mp["fetched"],
-        "formula_counting": "Unique unordered pairs of nonoxygen elements in verified 1:1:3 compositions.",
+        "formula_counting": "Distinct cation pairs in verified 1:1:3 compositions.",
         "stage_counts": {k: count(v) for k, v in stage_ids.items()},
         "Ni_containing_stage_counts": {
             k: count(v & ni_ids) for k, v in stage_ids.items()
@@ -245,7 +264,10 @@ def audit(raw_run, descriptor_run, geometry_run, destination):
         "max_absolute_discrepancies": err,
         "source_sha256": hashes,
         "nickelates_csv_sha256": checksum(csv_path),
-        "cohort_definition": "The CSV includes every accepted parent containing Ni. B-site assignment is an explicit subset. All roles and charge states are inferred.",
+        "cohort_definition": (
+            "Every accepted Ni-containing parent is listed. "
+            "Site roles and formal charges are inferred."
+        ),
     }
     (destination / "descriptor_audit.json").write_text(
         json.dumps(report, indent=2) + "\n", encoding="utf8"
