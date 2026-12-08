@@ -113,3 +113,11 @@ reports contain the release, hashes and split assignments for the December run.
 Structures, fitted models and full per-material outputs live under `runs/` locally.
 
 To verify the frozen local bundle in the recorded environment, run `python -m oxide_screening.scripts.replay runs 20261209`. The verifier rebuilds downstream stages in a temporary directory and compares their outputs with the saved run files.
+
+## License
+
+The repository owner's original software and documentation are licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE). Use of that material outside the permitted purposes requires separate permission from the owner.
+
+The [previous revision](https://github.com/mufeedkeenari/oxide-screening-uncertainty/tree/04f9f0023011622084c7e08fb0ca7cfa1e6e3a5d) declared MIT in its [package metadata](https://github.com/mufeedkeenari/oxide-screening-uncertainty/blob/04f9f0023011622084c7e08fb0ca7cfa1e6e3a5d/pyproject.toml#L14). That grant continues to apply to copies distributed under it.
+
+Materials Project records and third-party dependencies retain their source terms. [Data attribution](reports/2026-12-09/README.md)
