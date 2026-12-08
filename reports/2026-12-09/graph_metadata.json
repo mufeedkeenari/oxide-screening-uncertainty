@@ -1,0 +1,86 @@
+{
+  "inputs_sha256": {
+    "abo3_candidates_raw.csv": "aa5676117d1f38f34cabc859f8b9df154bbe1b6307c8de07075fbe549ac09659",
+    "splits.csv": "149bfb24dabbae79c26de3cf585df1e866c892e42711ba4a1f408f8300da34e1",
+    "query_metadata.json": "d1ba1258985d60c1318acf2af56afa44850ba5081a570e07720ded0409c0aea3",
+    "geometry_metadata.json": "023aa772c821e3a6a1b645197925f6744f7f87250813ddecf1917ba9d68de373",
+    "baseline_metadata.json": "e76bd3e7d577121e20eb9a77d301b4fab55608d6167a428f1b372be776425086"
+  },
+  "database_version": "2026.09.28",
+  "graph_input_sha256": "6460ff14dfa740e374dac7f7c736ee7c4d13edb2ad2838452c86612bd4167a17",
+  "cohort": 954,
+  "atoms": 12245,
+  "directed_edges": 188208,
+  "max_degree": 28,
+  "split_counts": {
+    "train": 563,
+    "test": 204,
+    "validation": 187
+  },
+  "groups": 635,
+  "train_spread_reference": {
+    "formation_energy_per_atom": {
+      "mean": 0.03165527028680222,
+      "median": 0.030013187252899188,
+      "population_sd": 0.016426800731351214
+    },
+    "energy_above_hull": {
+      "mean": 0.02666867344867347,
+      "median": 0.025528558627139826,
+      "population_sd": 0.01088575603291237
+    },
+    "band_gap": {
+      "mean": 0.07852721125487776,
+      "median": 0.07181341100063035,
+      "population_sd": 0.04287363479946934
+    }
+  },
+  "targets": [
+    "formation_energy_per_atom",
+    "energy_above_hull",
+    "band_gap"
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "hidden": 32,
+  "epochs": 70,
+  "batch_size_limit": 32,
+  "optimizer": "Adam",
+  "learning_rate": 0.003,
+  "beta1": 0.9,
+  "beta2": 0.999,
+  "epsilon": 1e-08,
+  "cutoff_angstrom": 3.6,
+  "degree_limit": 64,
+  "radial_centers_angstrom": [
+    1.6,
+    2.2,
+    2.8,
+    3.4
+  ],
+  "radial_width_angstrom": 0.45,
+  "edge_normalizer": 6,
+  "atom_features": "element one-hot and Z/100",
+  "graph": "Directed periodic neighbors include translated images. Reject isolated or over-limit nodes; no neighbor truncation.",
+  "architecture": "tanh(center and radial neighbor messages), mean atom pool, tanh dense, linear three-target readout. Absent training channels zero-initialized.",
+  "fit": "Training-only target mean and SD, equal standardized-target MSE. Fixed epochs. Random grouping of train batches per seed, reshuffle batch order each epoch.",
+  "uncertainty": "Population standard deviation over three ensemble members.",
+  "versions": {
+    "numpy": "2.4.6",
+    "scipy": "1.18.0",
+    "pymatgen": "2026.5.4",
+    "scikit-learn": "1.9.0",
+    "pandas": "3.0.3"
+  },
+  "module_sha256": "a9289d8b4b7aa2cd93e678a39802c8df243c76baeea4b94d42140cc90adec2de",
+  "output_sha256": {
+    "member_42.npz": "fd3c096590909d7aca21c9e8bc6fd06534dbce97ccbaa4f99fd52142385a775b",
+    "member_43.npz": "2fc61b9769743bbe5126dd8c990ee479c2c53ccfd22abdad4c2a22f770febc6a",
+    "member_44.npz": "a0f7207f4dd492b7f85e5a95480207e81cf573552191b528b3129cec62d34801",
+    "metrics.csv": "73adea2d1fb02af0e0be847b596957ca335b3cfb8eb0b8a77eccdc0259bc3b7c",
+    "predictions.csv": "69fb1d516e05921d690b865b65d7c858689265410132e702341e2f64901d159a"
+  }
+}
