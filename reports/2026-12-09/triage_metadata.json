@@ -1,0 +1,212 @@
+{
+  "group_counts": {
+    "eligible": 194,
+    "outside_training_support": 10
+  },
+  "retrospective_ordering": {
+    "descriptive_budget": 20,
+    "reviewed": 20,
+    "eligible": 194,
+    "rank_vs_observed_hull_spearman": 0.8272495301054807,
+    "first_20_observed_hull_median": 0.0026441797499980497,
+    "eligible_observed_hull_median": 0.0660596893124969,
+    "eligible_below_zero_raw_hull_means": 43,
+    "test_below_zero_raw_hull_means": 45
+  },
+  "test_rows": 204,
+  "units": {
+    "formation_energy_per_atom": "eV/atom",
+    "energy_above_hull": "eV/atom",
+    "band_gap": "eV"
+  },
+  "training_support": {
+    "hull_train_population_sd": 0.25926170509051516,
+    "train_rows": 563,
+    "role_elements": {
+      "A_element": [
+        "Ac",
+        "Ag",
+        "Au",
+        "Ba",
+        "Bi",
+        "Ca",
+        "Cd",
+        "Ce",
+        "Cs",
+        "Cu",
+        "Dy",
+        "Er",
+        "Eu",
+        "Fe",
+        "Ga",
+        "Gd",
+        "Hf",
+        "Hg",
+        "Ho",
+        "In",
+        "Ir",
+        "K",
+        "La",
+        "Li",
+        "Lu",
+        "Mg",
+        "Na",
+        "Nd",
+        "Ni",
+        "Np",
+        "Pa",
+        "Pb",
+        "Pd",
+        "Pm",
+        "Pr",
+        "Pt",
+        "Rb",
+        "Re",
+        "Rh",
+        "Sc",
+        "Sm",
+        "Sn",
+        "Sr",
+        "Tb",
+        "Te",
+        "Th",
+        "Ti",
+        "Tl",
+        "Tm",
+        "U",
+        "V",
+        "Y",
+        "Yb",
+        "Zn",
+        "Zr"
+      ],
+      "B_element": [
+        "Ag",
+        "Al",
+        "As",
+        "Au",
+        "Be",
+        "Bi",
+        "Ce",
+        "Co",
+        "Cr",
+        "Cu",
+        "Dy",
+        "Er",
+        "Fe",
+        "Ga",
+        "Ge",
+        "Hf",
+        "Ho",
+        "In",
+        "Ir",
+        "Lu",
+        "Mg",
+        "Mn",
+        "Mo",
+        "Nb",
+        "Ni",
+        "Np",
+        "Os",
+        "Pa",
+        "Pb",
+        "Pd",
+        "Pr",
+        "Pt",
+        "Pu",
+        "Re",
+        "Rh",
+        "Ru",
+        "Sb",
+        "Sc",
+        "Si",
+        "Sm",
+        "Sn",
+        "Ta",
+        "Tb",
+        "Tc",
+        "Th",
+        "Ti",
+        "Tl",
+        "Tm",
+        "U",
+        "V",
+        "W",
+        "Y",
+        "Yb",
+        "Zn",
+        "Zr"
+      ]
+    },
+    "bounds": {
+      "r_A": [
+        0.5466666666666666,
+        1.88
+      ],
+      "r_B": [
+        0.33,
+        1.03
+      ],
+      "r_O": [
+        1.4,
+        1.4
+      ],
+      "tolerance_factor": [
+        0.6864109729566973,
+        1.2469409904795032
+      ],
+      "octahedral_factor": [
+        0.23571428571428574,
+        0.7357142857142858
+      ],
+      "volume_per_atom": [
+        7.784075256453784,
+        19.4686600765013
+      ]
+    },
+    "hull_training_spread_reference": {
+      "mean": 0.02666867344867347,
+      "median": 0.025528558627139826,
+      "population_sd": 0.01088575603291237
+    }
+  },
+  "config": {
+    "ranking": {
+      "uncertainty_penalty_weight": 1.0,
+      "physics_penalty_weight": 1.0,
+      "exploration_bonus_weight": 0.25
+    },
+    "warning_flags": {
+      "high_uncertainty_threshold_zscore": 1.5,
+      "low_physics_score_threshold": 0.5,
+      "structural_review_score_threshold": 0.7
+    },
+    "recommendation_categories": {
+      "high_confidence_plausible": "high-confidence plausible oxide",
+      "exploration_candidate": "high-uncertainty exploration candidate",
+      "needs_structural_review": "needs structural review",
+      "physically_suspicious": "physically suspicious / reject",
+      "nickelate_relevant": "nickelate-relevant candidate",
+      "out_of_distribution": "out-of-distribution candidate"
+    },
+    "outputs": {
+      "ranked_candidates_csv": "artifacts/predictions/ranked_candidates.csv",
+      "ranking_report": "reports/candidate_ranking_report.md"
+    }
+  },
+  "config_sha256": "ffbc28212a2ffeed8bd2ca297026ce5c1054263a915ee82b51dcc650f6af0f41",
+  "code_sha256": "f023eaf99f1219de0098aab3fde9390fb8bf5d4521c5df894e8361d18e813dbf",
+  "input_sha256": {
+    "descriptors": "b5e08de8abcc7ea146d42f8da95cc6c8fe3d6a2918a2e89b0f029f55506c96f4",
+    "geometry": "3f7cf2df15bf4a0b08e2c1d6b6cc8a74578ce87b3387f4d278a3ba2ffda19d35",
+    "splits": "149bfb24dabbae79c26de3cf585df1e866c892e42711ba4a1f408f8300da34e1",
+    "intervals": "6691fb54783cfa028467aa24a86c1e3e6271e2fc488978acc5ac37e4bb1df3c1",
+    "graph_manifest": "3565fe1bc9eff7e8ca6fe781e61b00e1ccee901309b2728fa67030ecfd583d18"
+  },
+  "uncertainty_metadata_sha256": "ed62ec541d803dd11ebbde2697d10193ec09c325d1b50b1a9423b0105bae1988",
+  "output_sha256": {
+    "artifacts/predictions/ranked_candidates.csv": "3152900ebb06178cc699a2c2ae7d4a871083f508e14c8dbd630a331328e03725",
+    "artifacts/predictions/design_scope.csv": "74651c7ea05d5e557d77fcd9720bb8f4b4351c27600805fe802b3dbb23b53871",
+    "reports/candidate_ranking_report.md": "008c069f4903b924beca3693ffaae924353cce29cb9ba57137dbb72cdfa8f49b"
+  }
+}
