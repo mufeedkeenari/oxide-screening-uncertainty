@@ -1,67 +1,21 @@
-# Physics-Audited Uncertainty Ranking for Perovskite Oxide Screening
+# Screening ABO₃ perovskites with uncertainty estimates
 
-A nickelate-inspired case study in reliable materials-informatics workflows.
+Which oxide structures would I examine first if all I had were database calculations? I started with rare-earth nickelates, where the Ni–O–Ni geometry matters. An ABO₃ formula alone tells me little about how the octahedra connect, so I checked the oxygen network in each structure before fitting a model.
 
-## Verified run
+From 24,020 oxygen-containing ternary records in Materials Project release `2026.09.28`, 954 structures spanning 635 compositions passed the stoichiometry, chemistry and connectivity checks. I kept every polymorph of a cation pair in the same split. That lets me test the ranking on cation combinations the models have never seen. [Selection counts and model comparison](reports/2026-12-09/README.md)
 
-The December 2026 run used Materials Project release `2026.09.28`. Of 24,020 oxygen-containing ternary records, 2,563 had strict ABO₃ stoichiometry. The chemistry and periodic connectivity screens retained 954 structures spanning 635 compositions for grouped model evaluation. Counts, model comparisons, calibration results and material IDs are in the [run report](reports/2026-12-09/README.md).
+## What rose to the top
 
-## Project goal
+Of 204 held-out structures, 194 fell within the training set’s chemical support. The first 20 in the ranking had a median recorded energy above hull of **0.00264 eV/atom**, compared with **0.06606 eV/atom** across all 194. The hull prediction interval had a half-width of **0.264 eV/atom**. That is wide enough to make close calls between individual structures difficult. [Ranked structures](reports/2026-12-09/ranked_candidates.csv) · [Interval coverage](reports/2026-12-09/uncertainty_report.md)
 
-This project builds a physics-audited machine-learning pipeline for screening perovskite-like oxide materials.
+Only two held-out structures had nickel on the B site, DyNiO₃ and AcNiO₃. Both had negative predicted hull energies, which the ranking rule floors at zero. Their order came down to ensemble spread. The quantity being tested is calculated bulk stability. Predicting whether either film will grow or become superconducting would require experimental evidence. [Nickelate comparison and ranking rule](reports/2026-12-09/candidate_ranking_report.md)
 
-The goal is to predict database-level stability and electronic trends, estimate uncertainty, and rank candidates using physics-based warning flags.
+## Fetch a parent oxide
 
-This is a candidate-triage system, not a final discovery oracle.
-
-## What this project does
-
-- Fetches oxide material data from Materials Project.
-- Filters strict parent ABO3 candidates.
-- Computes physically meaningful descriptors.
-- Validates chemical and structural plausibility.
-- Trains baseline and graph-based ML models.
-- Estimates uncertainty.
-- Produces ranked candidate reports with warning flags.
-
-## What this project does not claim
-
-This project does not predict:
-
-- superconductivity,
-- Tc,
-- exact thin-film synthesis success,
-- topotactic reduction kinetics,
-- air or moisture stability,
-- exact experimental properties.
-
-## Case study
-
-Rare-earth nickelates are used as a case study because their electronic behavior is strongly connected to octahedral distortion and Ni-O-Ni bond geometry.
-
-## Current roadmap
-
-1. Data fetching
-2. Composition descriptors
-3. Descriptor validation
-4. Formula and chemistry filtering
-5. Structural descriptors
-6. Baseline ML models
-7. Graph neural network
-8. Uncertainty estimation
-9. Candidate ranking
-
-## Parent-oxide ingestion
-
-Run from this directory in PowerShell. The example uses the existing project
-virtual environment and reads its API credential in the process.
+After the editable installation shown below, this command fetches one Materials Project record. Set `MP_API_KEY` or pass `--env-file PATH` to read the credential from a local file.
 
 ```powershell
-$project = "$env:USERPROFILE/MaterialsProjects/oxide-screening-uncertainty"
-$python = "$project/.venv/Scripts/python.exe"
-$env:PYTHONPATH = (Resolve-Path src).Path
-& $python -m pytest -q
-& $python -m oxide_screening.data.ingest runs/pilot-2 --env-file "$project/.env" --material-id mp-5229
+python -m oxide_screening.data.ingest runs/pilot-2 --material-id mp-5229
 ```
 
 Supply a new output directory for each run. Omit the material-ID option to

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "oxide-screening-uncertainty"
 version = "0.1.0"
-description = "Physics-audited uncertainty ranking for perovskite oxide screening."
+description = "Rank perovskite oxides by predicted stability and quantify uncertainty across cation pairs."
 readme = "README.md"
 requires-python = ">=3.10"
 authors = [
